@@ -1,0 +1,4 @@
+*.lean -text
+*.toml text eol=lf
+lean-toolchain text eol=lf
+*.md text eol=lf

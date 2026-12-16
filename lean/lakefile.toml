@@ -1,0 +1,13 @@
+name = "pegslit"
+version = "0.1.0"
+defaultTargets = ["SlitProofs"]
+
+[[lean_lib]]
+name = "SlitProofs"
+roots = ["Model","Existence","Scale","Result","Coefficients","Smoothing","Endpoints","Symmetry","Survival","Vertical","Insertions","Moments","Eigen","Symbols","Goal","Azimuth","Chain","SineTest","ExitTest","UpperTest","WeightedAvg","TrigBound","Exit","Rayleigh","MassOrder","AverageSquare","StrictMode","Iterate","IterateLimit","SmoothLimit","Normalize","LiftSquare","ModeExists","HeightCoeff","SquareBarrier","PeakWindow","OverlapMass","Overlap","TailRatios","FiniteExit","OddOrder","CubicTest","SurvivalSteps","OneStep","LossRate","OddIterate","OddPower","MomentDecay","MomentRate","OddDecay","VerticalRate","TriangleIntegral","TranslateGram","MassShape","Box","BoxFubini","ClipContinuity","TriangleCompare","LagOrder","NormalMass","BoxFourth","BoxQuadratic","ResidualInside","ResidualOutside","ResidualStrip","ResidualEnergy","LagCoercive","BudgetBound","Polarize","LagEntry","LagForm","BudgetSum","DensityFloor","LagContrast","EntryLower","InsertionRate","HorizontalLower","CoefficientStep","HorizontalRate","GlobalLower","WindowBounds","WindowOptimization","Concrete","OptimalSlit"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
