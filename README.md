@@ -18,7 +18,7 @@ The Lean 4 proof establishes existence, compactness and quantitative bounds for 
 把一条由 $N$ 根长度为 $b>0$ 的链段组成的链放在间距为 $D>0$ 的两块平行硬板之间。各段方向独立、均匀地取自单位球面，初始高度独立地在板间均匀选取。链允许自交，两端均可移动。在所有顶点都位于两板之间的条件下，记三维均方端到端距离为 $F_b(N,D)$，并记
 
 $$
-\mathcal M_N(b)=\underset{D>0}{\mathrm{arg\,min}}\ F_b(N,D).
+\mathcal M_N(b)=\underset{D>0}{\mathrm{argmin}}\ F_b(N,D).
 $$
 
 当 $N\ge 2$ 时，最优板距集合 $\mathcal M_N(b)$ 非空且紧。令
