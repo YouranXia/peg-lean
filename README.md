@@ -1,79 +1,41 @@
-﻿# Optimal slit width for a freely jointed chain
+﻿# AI4Math · Lean 形式化证明
 
-[中文结论](#theorem-1) · [Model](lean/Chain.lean) · [Statement](lean/Goal.lean) · [Proof](lean/OptimalSlit.lean) · [Verification](#verification)
+这里收录两项从理想化物理模型出发的数学研究。每个项目都提供模型定义、定理陈述、Lean 4 源码和复验方法。
 
-How far apart should two hard parallel plates be to minimize a polymer chain’s mean squared end-to-end distance? For an ideal chain with $N$ links of length $b$, every optimal width satisfies
+## 01　[平行板间自由连接链的最优板距](slit/README.md)
+
+把一条由 $N$ 根等长链段组成的链放在两块平行硬板之间。板距取多大时，链两端的三维距离平方的条件期望最小？
+
+设链段长度为 $b$。当 $N\ge 2$ 时，最优板距集合非空且紧。随着链长增加，任一最优板距 $D_N$ 都满足
 
 $$
-D_N \sim \kappa\, b N^{1/4}, \qquad
+D_N \sim \kappa\, b N^{1/4},\qquad
 \kappa=\left(\frac{2\pi^2/45}{1/2-4/\pi^2}\right)^{1/4}\approx 1.46698.
 $$
 
-The Lean 4 proof establishes existence, compactness and quantitative bounds for **all** global minimizers. The model is motivated by polymer confinement, including polyethylene glycol (PEG). Its conclusions concern an ideal freely jointed chain. Applying them to a particular material requires separate physical validation.
+[定理与误差界](slit/README.md) · [三维链模型](slit/lean/Chain.lean) · [主定理](slit/lean/OptimalSlit.lean)
 
-<a id="theorem-1"></a>
+## 02　[理想螺旋的最优采样与二次剩余](helix/README.md)
 
-## 定理 1　等长自由连接链的最优板距
+一个周期里有 $p$ 个带编号的位置，只能观测其中 $(p-1)/2$ 个。怎样选取采样位置，才能让错误频率最难在最小二乘拟合中追平真频率？
 
-把一条由 $N$ 根长度为 $b>0$ 的链段组成的链放在间距为 $D>0$ 的两块平行硬板之间。各段方向独立、均匀地取自单位球面，初始高度独立地在板间均匀选取。链允许自交，两端均可移动。在所有顶点都位于两板之间的条件下，记三维均方端到端距离为 $F_b(N,D)$，并记
-
-$$
-\mathcal M_N(b)=\underset{D>0}{\mathrm{argmin}}\ F_b(N,D).
-$$
-
-当 $N\ge 2$ 时，最优板距集合 $\mathcal M_N(b)$ 非空且紧。令
+设 $p\ge 7$ 为素数，$p\equiv 3\pmod{4}$，$Q$ 为非零二次剩余集合。记 $R(S)^2$ 为使某个错误频率追平或胜出所需的最小均方扰动。任意符合要求的采样集 $S$ 都满足
 
 $$
-A=\frac{2\pi^2}{45},\qquad B=\frac12-\frac4{\pi^2},\qquad \kappa=(A/B)^{1/4}.
+R(S)^2\le R(Q)^2=\frac{p(p-3)-(p+1)\sqrt{p}}{2(p-1)^2}.
 $$
 
-存在常数 $P>0$ 和整数 $N_0$，使得对所有 $N\ge N_0$、$b>0$ 及 $D\in\mathcal M_N(b)$，以下两式同时成立。
+等号成立当且仅当 $S$ 是 $Q$ 或 $-Q$ 的平移。保留位置编号时，恰有 $2p$ 个最优采样集。
 
-$$
-\left|\frac{D}{bN^{1/4}}-\kappa\right|\le P N^{-1/8},
-$$
+[模型与等号条件](helix/README.md) · [扰动定义](helix/lean/Helix/Experiment.lean) · [主定理](helix/lean/Helix.lean)
 
-$$
-\left|F_b(N,D)-b^2\left(\frac{2N}{3}+2\sqrt{AB}\sqrt N\right)\right|
-\le b^2P N^{1/4}.
-$$
+## 复验
 
-这里的常数对链段长度和最小点的选择一致。定理允许同一条有限长链有多个最优板距。形式化直接用等面积坐标定义均匀方向，取 $u=\cos\theta$ 和方位角 $\varphi$ 的联合测度为 $du\,d\varphi/(4\pi)$。
+两个项目独立构建，均使用 Lean 4.28.0，Mathlib 版本固定在各自的配置文件中。安装 [elan](https://github.com/leanprover/elan) 和 Git 后，进入相应目录，按照项目说明运行复验命令。
 
-## Formal proof
+| 项目 | 构建目录 | 检查入口 |
+| --- | --- | --- |
+| 自由连接链 | `slit/lean` | [Slit.optimal_slit](slit/lean/Check.lean) |
+| 螺旋采样 | `helix/lean` | [Helix.conjecture_C 与 Helix.signal_design](helix/lean/Check.lean) |
 
-```lean
-import OptimalSlit
-
-example : Slit.SlitConclusion Slit.chain3D := Slit.optimal_slit
-#print axioms Slit.optimal_slit
-```
-
-| Part | Lean source |
-| --- | --- |
-| Three-dimensional conditional expectation and reduction to height integrals | [Chain](lean/Chain.lean) |
-| Existence and compactness of minimizers | [Existence](lean/Existence.lean) · [Result](lean/Result.lean) |
-| Displacement estimates | [HorizontalRate](lean/HorizontalRate.lean) · [VerticalRate](lean/VerticalRate.lean) |
-| Localization and optimization | [GlobalLower](lean/GlobalLower.lean) · [WindowBounds](lean/WindowBounds.lean) · [WindowOptimization](lean/WindowOptimization.lean) |
-| Assembly of the theorem | [Concrete](lean/Concrete.lean) · [OptimalSlit](lean/OptimalSlit.lean) |
-
-## Verification
-
-The project contains the 84 local modules reachable from `OptimalSlit`, including the root itself. [Lean 4.28.0](lean/lean-toolchain) and the [Mathlib revision](lean/lakefile.toml) are pinned. With [elan](https://github.com/leanprover/elan) and Git installed, run from the repository root.
-
-```sh
-cd lean
-lake update
-lake exe cache get
-lake build SlitProofs
-lake env lean Check.lean
-```
-
-[Check.lean](lean/Check.lean) checks the statement against the concrete three-dimensional model and prints the axioms of the root theorem.
-
-```text
-Slit.optimal_slit : Slit.SlitConclusion Slit.chain3D
-'Slit.optimal_slit' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-The formalization and its review used AI assistance, including [MerLean](https://github.com/MerLeanProver/MerLean). Lean checks the mathematical statement above. Questions of experimental validity and research priority are outside its scope.
+两项工作均使用 AI 辅助完成。Lean 核验的范围是给定模型下的数学命题。将结论用于真实分子还需要独立的实验验证。

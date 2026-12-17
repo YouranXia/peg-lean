@@ -1,6 +1,5 @@
-/.lake/
-/lean/.lake/
-/lean/lake-manifest.json
+.lake/
+*/lean/lake-manifest.json
 *.olean
 *.ilean
 *.olean.*
