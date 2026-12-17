@@ -1,8 +1,6 @@
 ﻿# 聚乙二醇（PEG）启发的数学问题与 Lean 证明
 
-聚乙二醇链在狭缝中如何伸展？只观测部分位置时，怎样辨认螺旋的旋向和频率？这两个问题分别引出了自由连接链的最优板距和理想螺旋的最优采样问题。下文给出两个模型中的数学结论、Lean 4 证明和复验方法。
-
-[自由连接链](#slit) · [螺旋采样](#helix) · [复验方法](#check) · [首版记录](#history)
+[自由连接链](#slit) · [螺旋采样](#helix) · [复验方法](#check)
 
 <a id="slit"></a>
 
@@ -106,11 +104,10 @@ lake env lean Check.lean
 
 <a id="history"></a>
 
-## 首版记录
 
 | 日期（北京时间） | 内容 | 固定版本 |
 | --- | --- | --- |
 | 2026-12-16 | 自由连接链的最优板距，含 84 个证明模块和检查文件 | [9daca7b](https://github.com/YouranXia/peg-lean/tree/9daca7b3054537bb4fda4b4dd97621884eb5f47c) |
 | 2026-12-17 | 理想螺旋的最优采样、等号分类与计数 | [5decad9](https://github.com/YouranXia/peg-lean/tree/5decad97ef1d722d734ae89bc89d1594d708b3dc/helix) |
 
-GitHub 的 [主分支创建记录](https://api.github.com/repos/YouranXia/peg-lean/activity?activity_type=branch_creation) 显示，2026 年 12 月 16 日 13:20:41（北京时间），主分支指向第一项结果的首个提交。[当时的证明目录](https://github.com/YouranXia/peg-lean/tree/9daca7b3054537bb4fda4b4dd97621884eb5f47c/lean) 在次日移至 [slit/lean](slit/lean)，迁移时文件内容保持不变。
+
